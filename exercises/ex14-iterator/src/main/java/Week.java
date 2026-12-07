@@ -41,6 +41,23 @@ public class Week implements Iterable<String> {
     //         - next() returns the next day and advances, or throws
     //           java.util.NoSuchElementException if none remain.
     //       Replace the empty iterator below with an instance of your class.
+      class mini implements Iterator<String> {
+          private int num = 0;
+          public boolean hasNext() {
+              if (num < days.length) {
+                  return true;
+              }
+              return false;
+          }
+
+          public String next() {
+              if (hasNext()) {
+                  return getDay(num++);
+              }
+              return null;
+          }
+      }
+
     return Collections.emptyIterator();
   }
 
