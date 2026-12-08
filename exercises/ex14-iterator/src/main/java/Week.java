@@ -54,11 +54,11 @@ public class Week implements Iterable<String> {
               if (hasNext()) {
                   return getDay(num++);
               }
-              return null;
+              throw new java.util.NoSuchElementException();
           }
       }
 
-    return Collections.emptyIterator();
+    return new mini();
   }
 
   /** Prints each day of the week, one per line. */
